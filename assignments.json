@@ -1,0 +1,26 @@
+[
+    {
+        "id": 1,
+        "name": "Essay: AI",
+        "description": "Write the essay about ai",
+        "due_date": "2025-10-18"
+    },
+    {
+        "id": 2,
+        "name": "Essay: ML",
+        "description": "Write about machine learning",
+        "due_date": "2025-10-18"
+    },
+    {
+        "id": 3,
+        "name": "Essay on Dbms",
+        "description": "explain dbms",
+        "due_date": "2025-10-18"
+    },
+    {
+        "id": 4,
+        "name": "Story writing",
+        "description": "write your own creative story.",
+        "due_date": "2025-10-29"
+    }
+]

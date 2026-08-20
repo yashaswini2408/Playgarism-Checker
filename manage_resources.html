@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Resources</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        body { background: #f8fafc; }
+    </style>
+</head>
+<body class="p-4">
+    <div class="container" style="max-width: 900px;">
+        <a href="{{ url_for('teacher_dashboard') }}" class="btn btn-secondary mb-4"><i class="fas fa-arrow-left me-2"></i>Back to Dashboard</a>
+        
+        <h2>📚 Resource Manager</h2>
+        <hr>
+        
+        {% if success_message %}
+            <div class="alert alert-success">{{ success_message }}</div>
+        {% endif %}
+
+        <div class="row">
+            <div class="col-md-5">
+                <h4 class="mb-3">➕ Add New Resource</h4>
+                <form action="{{ url_for('manage_resources') }}" method="POST" class="bg-white p-4 border rounded shadow-sm">
+                    
+                    <div class="mb-3">
+                        <label for="type" class="form-label">Resource Type</label>
+                        <select class="form-select" id="type" name="type" required>
+                            <option value="">Select Type</option>
+                            <option value="announcement">Announcement / Note</option>
+                            <option value="textbook">Textbook Reference (Link/Title)</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="content" class="form-label">Content (Text or Link)</label>
+                        <textarea class="form-control" id="content" name="content" rows="4" required placeholder="Enter the announcement text or the textbook title/link..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100"><i class="fas fa-paper-plane me-2"></i>Post Resource</button>
+                </form>
+            </div>
+            
+            <div class="col-md-7">
+                <h4 class="mb-3">Current Resources</h4>
+                
+                <div class="card mb-4">
+                    <div class="card-header bg-info text-white">Announcements / Notes</div>
+                    <ul class="list-group list-group-flush">
+                        {# Reverse to show newest first #}
+                        {% for a in resources.announcements|reverse %}
+                            <li class="list-group-item">
+                                <span class="badge bg-secondary me-2">{{ a.date.split(' ')[0] }}</span>
+                                {{ a.content }}
+                            </li>
+                        {% else %}
+                            <li class="list-group-item text-muted">No announcements posted yet.</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header bg-success text-white">Textbook References</div>
+                    <ul class="list-group list-group-flush">
+                        {% for t in resources.textbooks %}
+                            <li class="list-group-item">
+                                <i class="fas fa-book me-2"></i>
+                                {% if t.title_link.startswith('http') %}
+                                    <a href="{{ t.title_link }}" target="_blank">{{ t.title_link }}</a>
+                                {% else %}
+                                    {{ t.title_link }}
+                                {% endif %}
+                            </li>
+                        {% else %}
+                            <li class="list-group-item text-muted">No textbook references added yet.</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

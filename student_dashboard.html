@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>OpenLMS - Student Assignments</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body class="d-flex">
+    <div class="d-flex flex-column flex-shrink-0 p-3 bg-light" style="width: 280px;">
+        <span class="fs-4 text-primary">OpenLMS</span>
+        <hr>
+        <p>Logged in as: <strong>{{ user_name }}</strong></p> 
+        <ul class="nav nav-pills flex-column mb-auto">
+            <li class="nav-item"><a href="{{ url_for('student_dashboard') }}" class="nav-link active"><i class="fas fa-upload me-2"></i>Upload Assignment</a></li>
+            <li><a href="{{ url_for('student_dashboard') }}" class="nav-link link-dark"><i class="fas fa-tasks me-2"></i>Assignments</a></li>
+            <li><a href="#" class="nav-link link-dark disabled" style="background-color: #f1f1f1; color: #aaa;"><i class="fas fa-plus me-2"></i>Create Assignment</a></li>
+            <li><a href="{{ url_for('logout') }}" class="nav-link text-danger"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+        </ul>
+    </div>
+
+    <div class="container p-4">
+        
+        <h2 class="mb-4">📢 Class Resources & Announcements</h2>
+
+        <div class="card mb-4">
+            <div class="card-header bg-info text-white"><i class="fas fa-bullhorn me-2"></i>Recent Announcements</div>
+            <ul class="list-group list-group-flush">
+                {# Reverse to show newest first #}
+                {% for a in resources.announcements|reverse %}
+                    <li class="list-group-item">
+                        <span class="badge bg-secondary me-2">{{ a.date.split(' ')[0] }}</span>
+                        {{ a.content }}
+                    </li>
+                {% else %}
+                    <li class="list-group-item text-muted">No announcements posted yet.</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header bg-success text-white"><i class="fas fa-book me-2"></i>Textbook References</div>
+            <ul class="list-group list-group-flush">
+                {% for t in resources.textbooks %}
+                    <li class="list-group-item">
+                        {% if t.title_link.startswith('http') %}
+                            <a href="{{ t.title_link }}" target="_blank">{{ t.title_link }}</a>
+                        {% else %}
+                            {{ t.title_link }}
+                        {% endif %}
+                    </li>
+                {% else %}
+                    <li class="list-group-item text-muted">No textbook references added yet.</li>
+                {% endfor %}
+            </ul>
+        </div>
+        <h2 class="mb-4">Assignments</h2>
+        {% if error %}
+            <div class="alert alert-danger">{{ error }}</div>
+        {% endif %}
+
+        {% for assignment in assignments %}
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">{{ assignment.name }}</h5>
+                <p class="card-text">{{ assignment.description }}</p>
+                <p class="card-text"><small class="text-muted">Due: {{ assignment.due_date }}</small></p>
+
+                <form method="POST" action="{{ url_for('upload_assignment', assignment_id=assignment.id) }}" enctype="multipart/form-data" class="d-flex align-items-center">
+                    <div class="me-2">
+                        <label class="btn btn-outline-secondary">
+                            Choose File<input type="file" name="file" class="d-none" required onchange="this.parentElement.nextElementSibling.textContent=this.files[0].name;">
+                        </label>
+                        <span class="ms-2 text-muted">No file chosen</span>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Upload & Check</button>
+                </form>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,24 @@
+# Environment variables (contains secret API keys - never commit this)
+.env
+
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environment
+venv/
+env/
+.venv/
+
+# Uploaded student files (runtime data, not source code)
+uploads/
+
+# Editor / OS files
+.DS_Store
+.vscode/
+Thumbs.db
+
+# Empty pip file
+pip

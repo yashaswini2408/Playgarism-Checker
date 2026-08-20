@@ -1,0 +1,24 @@
+{
+    "announcements": [
+        {
+            "id": 1,
+            "date": "2025-10-26 11:14",
+            "content": "today read module 3"
+        },
+        {
+            "id": 2,
+            "date": "2025-10-26 22:42",
+            "content": "tomorrow is the last date"
+        }
+    ],
+    "textbooks": [
+        {
+            "id": 1,
+            "title_link": "https://openstax.org/books/introduction-computer-science/pages/1-introduction"
+        },
+        {
+            "id": 2,
+            "title_link": "https://ncert.nic.in/textbook.php"
+        }
+    ]
+}
